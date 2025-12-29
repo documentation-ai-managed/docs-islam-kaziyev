@@ -1,0 +1,125 @@
+---
+title: Changelog
+description: Version history of Islam Kaziyev's documentation space, highlighting recent updates and improvements.
+---
+
+## Recent Updates
+
+<Update label="2024-10-15" description="v1.2.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added support for custom brand colors, including `#3B82F6` for Islam Kaziyev's space
+- Introduced `<Update>` components for streamlined changelog entries
+- Enabled Mermaid diagram rendering in documentation pages
+
+## Improvements
+
+- Enhanced search functionality with fuzzy matching for better topic discovery
+- Optimized page load times by `>30%` through lazy-loading components
+
+## Bug Fixes
+
+- Fixed parsing errors in nested code blocks using 4-backtick syntax
+- Resolved heading hierarchy issues preventing H1 usage in body content
+
+</Update>
+
+<Update label="2024-09-20" description="v1.1.0" tags={["bugfix", "feature"]}>
+
+## New Features
+
+- Integrated `<ParamField>` and `<ResponseField>` for API documentation
+- Added `<Columns>` and `<Card>` layouts for feature grids
+
+## Bug Fixes
+
+- Corrected JSX attribute parsing for double-quoted strings only
+- Patched special character escaping for `{`, `}`, `<`, and `>` in prose
+
+## Improvements
+
+- Updated component guidelines to enforce 5-8 diverse types per page
+
+</Update>
+
+<Update label="2024-08-10" description="v1.0.0" tags={["feature", "breaking"]}>
+
+## New Features
+
+- Launched core MDX components: `<Steps>`, `<Tabs>`, `<Callout>`, and `<CodeGroup>`
+- Implemented YAML frontmatter validation with no blank lines allowed
+
+## Breaking Changes
+
+- Removed support for H1 headings; always start with H2
+- Enforced PascalCase for all JSX components
+
+## Initial Setup
+
+- Bootstrap documentation space for Islam Kaziyev with default templates
+
+</Update>
+
+## Upcoming Features
+
+<Columns cols={3}>
+  <Card title="Advanced Search" icon="search" href="#">
+    AI-powered semantic search across all docs.
+  </Card>
+  <Card title="Versioned Docs" icon="git-branch" href="#">
+    Maintain multiple documentation versions simultaneously.
+  </Card>
+  <Card title="Collaboration" icon="users" href="#">
+    Real-time editing and comments for team workflows.
+  </Card>
+</Columns>
+
+<Callout kind="info">
+  These features enter beta in v1.3.0. Watch for early access announcements.
+</Callout>
+
+## Migration Guides
+
+Migrating to newer versions ensures you benefit from the latest improvements. Follow these steps for smooth updates.
+
+<Steps>
+  <Step title="Backup Current Docs" icon="database">
+    Export your MDX files to a safe location.
+  </Step>
+  <Step title="Review Breaking Changes" icon="alert-triangle">
+
+    Check the `<Update>` entries above for any `{breaking}` tags.
+
+  </Step>
+  <Step title="Update Components" icon="settings">
+    <CodeGroup tabs="Before,After">
+````jsx
+// Before (v1.0.0)
+<callout kind='info'>Note</callout>
+````
+````jsx
+// After (v1.2.0)
+<Callout kind="info">
+  Note
+</Callout>
+````
+    </CodeGroup>
+  </Step>
+  <Step title="Test Parsing" icon="play-circle">
+    Validate all pages render without "acorn" errors.
+  </Step>
+</Steps>
+
+<Tabs>
+  <Tab title="v1.1.0 to v1.2.0" icon="arrow-up">
+    Focus on new visual components like `<Columns>`.
+  </Tab>
+  <Tab title="v1.0.0 to v1.1.0" icon="arrow-up">
+    Update attribute syntax to double quotes only.
+  </Tab>
+</Tabs>
+
+<Callout kind="tip">
+  Use the official template repository at `https://github.com/islamkaziyev/docs-template` for zero-config migrations.
+</Callout>

@@ -1,0 +1,173 @@
+---
+title: Managing Projects and Collaboration
+description: Advanced techniques for handling multiple projects, team access, and maintaining documentation workflows.
+---
+
+## Overview
+
+Manage multiple projects efficiently in Islam Kaziyev's documentation space. You create workspaces for different initiatives, invite team members with granular permissions, and export content for sharing. Follow these techniques to streamline workflows and ensure smooth collaboration.
+
+<Columns cols={3}>
+  <Card title="Project Templates" icon="file-text" href="#project-setup">
+    Start new projects quickly with pre-built templates.
+  </Card>
+  <Card title="Team Permissions" icon="users" href="#permissions">
+    Control access levels for collaborators.
+  </Card>
+  <Card title="Export Options" icon="download" href="#exporting">
+    Share documents in various formats.
+  </Card>
+</Columns>
+
+## Project Setup and Templates
+
+Set up new projects using built-in templates to standardize documentation.
+
+<Steps>
+  <Step title="Create Workspace" icon="folder-plus">
+    Navigate to your dashboard at `https://dashboard.example.com` and click **New Project**.
+
+    Select a template like "API Docs" or "User Guide".
+  </Step>
+  <Step title="Configure Settings" icon="settings">
+    Enter project name, description, and default branch.
+
+````json
+{
+  "name": "My API Project",
+  "description": "Documentation for REST API",
+  "template": "api-docs"
+}
+````
+  </Step>
+  <Step title="Import Existing Content" icon="upload">
+    Upload Markdown files or connect to GitHub repository.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Reuse templates across projects to maintain consistent structure and branding.
+</Callout>
+
+## Inviting Collaborators and Permissions
+
+Grant access to team members while protecting sensitive content.
+
+<Tabs>
+  <Tab title="Admin" icon="shield">
+    Full control: edit, delete, invite others.
+
+    | Action          | Allowed |
+    |-----------------|---------|
+    | Edit Documents  | Yes     |
+    | Manage Users    | Yes     |
+    | Delete Project  | Yes     |
+  </Tab>
+  <Tab title="Editor" icon="edit-3">
+    Modify content but no user management.
+
+    | Action          | Allowed |
+    |-----------------|---------|
+    | Edit Documents  | Yes     |
+    | Manage Users    | No      |
+    | Delete Project  | No      |
+  </Tab>
+  <Tab title="Viewer" icon="eye">
+    Read-only access.
+
+    | Action          | Allowed |
+    |-----------------|---------|
+    | Edit Documents  | No      |
+    | Manage Users    | No      |
+    | Delete Project  | No      |
+  </Tab>
+</Tabs>
+
+<Callout kind="alert">
+  Review permissions regularly to prevent unauthorized changes.
+</Callout>
+
+To invite via API:
+
+<CodeGroup tabs="cURL,JavaScript">
+  ````bash
+  curl -X POST https://api.example.com/v1/projects/{projectId}/invites \
+    -H "Authorization: Bearer YOUR_API_KEY" \
+    -d '{
+      "email": "collaborator@example.com",
+      "role": "editor"
+    }'
+  ````
+
+  ````javascript
+  const response = await fetch(`https://api.example.com/v1/projects/${projectId}/invites`, {
+    method: 'POST',
+    headers: {
+      'Authorization': 'Bearer YOUR_API_KEY',
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+      email: 'collaborator@example.com',
+      role: 'editor'
+    })
+  });
+  ````
+</CodeGroup>
+
+## Exporting and Sharing Documents
+
+Export projects for offline use or external sharing.
+
+<Steps>
+  <Step title="Select Export Format" icon="download">
+    Choose PDF, HTML, or Markdown ZIP from project settings.
+  </Step>
+  <Step title="Generate Link" icon="link">
+    Create public read-only links for sharing.
+
+    Share URL: `https://docs.example.com/project-slug/share/{docId}`
+  </Step>
+  <Step title="Automate Exports" icon="zap">
+    Set up webhooks for auto-export on updates.
+  </Step>
+</Steps>
+
+## Best Practices for Ongoing Maintenance
+
+Maintain project health with these strategies.
+
+<ExpandableGroup>
+  <Expandable title="Version Control Integration" default-open="true">
+    Connect to GitHub for automatic syncing.
+
+    Push changes:
+
+````bash
+git add .
+git commit -m "Update API endpoints"
+git push origin main
+````
+
+    This triggers rebuilds in your documentation space.
+  </Expandable>
+  <Expandable title="Regular Audits">
+    Schedule monthly reviews of permissions and unused docs.
+
+    Use search to find orphaned pages: `https://dashboard.example.com/search?q=deprecated`
+  </Expandable>
+  <Expandable title="Backup Strategy">
+    Enable daily exports to `https://your-webhook-url.com/backup`.
+  </Expandable>
+</ExpandableGroup>
+
+```mermaid
+graph TD
+    A[New Project] --> B[Invite Team]
+    B --> C[Set Permissions]
+    C --> D[Collaborate & Edit]
+    D --> E[Export/Share]
+    E --> F[Maintain & Audit]
+    F --> A
+```
+
+Follow these practices to scale your documentation across multiple projects seamlessly.

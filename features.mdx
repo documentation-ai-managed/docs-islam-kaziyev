@@ -1,0 +1,120 @@
+---
+title: Core Features for Documentation Management
+description: Explore the main capabilities of the platform for organizing, editing, and collaborating on project documentation.
+---
+
+## Overview
+
+Islam Kaziyev provides powerful tools to manage your project documentation efficiently. You organize content into folders, edit with rich formatting, track changes via version control, and find information quickly with advanced search. These features help teams collaborate seamlessly without losing context.
+
+<Columns cols={2}>
+  <Card title="Organize" icon="folder" href="#organize">
+    Structure your docs with nested folders and tags.
+  </Card>
+  <Card title="Edit" icon="edit-3" href="#edit">
+    Use markdown, MDX components, and live previews.
+  </Card>
+  <Card title="Version Control" icon="git-branch" href="#versions">
+    Track every change with diffs and rollbacks.
+  </Card>
+  <Card title="Search" icon="search" href="#search">
+    Filter results by tags, dates, and content.
+  </Card>
+</Columns>
+
+## Organize Your Documents
+
+You create folders to group related documentation, making navigation intuitive. Nest folders up to five levels deep and assign tags for cross-referencing.
+
+<Steps>
+  <Step title="Create a Folder" icon="folder-plus">
+    In the sidebar, click the new folder icon and name it, such as `api-reference`.
+  </Step>
+  <Step title="Move Documents" icon="move">
+    Drag files into folders or use the context menu to reorganize.
+  </Step>
+  <Step title="Add Tags" icon="tag">
+    Edit document properties and add tags like `internal` or `public`.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Use consistent naming conventions like `v1.0-api` for folders to maintain order.
+</Callout>
+
+## Edit and Format Content
+
+The editor supports markdown, MDX, and interactive components. Preview changes in real-time as you type.
+
+<Tabs>
+  <Tab title="Markdown Basics" icon="edit">
+    Write standard markdown for headings, lists, and code blocks.
+
+````markdown
+## Heading
+
+- List item
+- Another item
+
+```javascript
+console.log("Hello, docs!");
+```
+````
+  </Tab>
+  <Tab title="MDX Components" icon="code">
+    Embed components like `<Callout>` for richer content.
+
+````jsx
+<Callout kind="info">
+  This is dynamic content.
+</Callout>
+````
+  </Tab>
+</Tabs>
+
+## Manage Versions
+
+Version control automatically saves snapshots of your documents. View diffs, compare changes, and revert if needed.
+
+<CodeGroup tabs="Current,Previous">
+  ```javascript
+  // Current version - Added error handling
+  async function fetchData(url) {
+    try {
+      const response = await fetch(url);
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      return await response.json();
+    } catch (error) {
+      console.error("Fetch failed:", error);
+    }
+  }
+  ```
+  ```javascript
+  // Previous version
+  async function fetchData(url) {
+    const response = await fetch(url);
+    return await response.json();
+  }
+  ```
+</CodeGroup>
+
+<Expandable title="Advanced Version Workflow" default-open="false">
+  Branch documents for experiments, then merge via pull requests. Resolve conflicts visually in the editor.
+</Expandable>
+
+## Search and Filter Options
+
+Quickly locate content with full-text search supporting regex and fuzzy matching. Filter by folder, tag, author, or last modified date.
+
+| Filter Type | Description | Example |
+|-------------|-------------|---------|
+| Tags | Match one or more tags | `api` or `internal,public` |
+| Folders | Scope to specific paths | `/docs/api/` |
+| Date Range | Changes within period | `>2024-01-01` |
+| Author | By user | `@username` |
+
+<Callout kind="info">
+  Combine filters like `api >2024-01-01 @john` for precise results.
+</Callout>
+
+These core features streamline your documentation workflow. Start by organizing a new project folder today.
